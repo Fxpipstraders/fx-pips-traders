@@ -251,8 +251,16 @@ onAuthStateChanged(auth, user => {
 
   } else {
     message.textContent = "You are not logged in.";
+  }import { signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+document.getElementById("logoutBtn").onclick = async () => {
+  try {
+    await signOut(auth);
+    message.textContent = "You have logged out successfully!";
+  } catch (error) {
+    message.textContent = error.message;
   }
-});
+};
 });
 </script>
 <footer>
