@@ -243,11 +243,16 @@ onAuthStateChanged(auth, user => {
   document.getElementById("logoutBtn").style.display =
     user ? "inline-block" : "none";
 
+  document.getElementById("loginBtn").style.display =
+    user ? "none" : "inline-block";
+
   if (user) {
-    message.textContent = "Logged in as " + user.email;
+    message.textContent = "Welcome to FX PIPS TRADERS!";
+
   } else {
     message.textContent = "You are not logged in.";
   }
+});
 });
 </script>
 <footer>
