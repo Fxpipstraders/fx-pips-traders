@@ -144,20 +144,114 @@ target="_blank">JOIN DERIV NOW</a>
 <p>© 2026 FX PIPS TRADERS. All rights reserved.</p>
 </footer>
 
+
+<section id="account">
+  <h2>FX PIPS TRADERS USER ACCOUNT</h2>
+
+  <div class="card" style="max-width:420px;margin:auto;">
+    <h3>Create Your Account</h3>
+
+    <input id="regEmail" type="email"
+      placeholder="Enter your email"
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <input id="regPassword" type="password"
+      placeholder="Create password (minimum 6 characters)"
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <button id="registerBtn" class="btn">
+      REGISTER
+    </button>
+
+    <hr>
+
+    <h3>Already Have an Account?</h3>
+
+    <input id="loginEmail" type="email"
+      placeholder="Enter your email"
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <input id="loginPassword" type="password"
+      placeholder="Enter your password"
+      style="width:100%;padding:12px;margin:8px 0;">
+
+    <button id="loginBtn" class="btn">
+      LOGIN
+    </button>
+
+    <p id="authMessage"></p>
+
+    <button id="logoutBtn" class="btn"
+      style="display:none;">
+      LOGOUT
+    </button>
+  </div>
+</section>
+
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyCI4Nwo3avOiuHhQBEuggbqp-iG7IJ_aME",
-    authDomain: "fx-pips-traders.firebaseapp.com",
-    projectId: "fx-pips-traders",
-    storageBucket: "fx-pips-traders.firebasestorage.app",
-    messagingSenderId: "241716669316",
-    appId: "1:241716669316:web:b595675737c459f8bd8bd1"
-  };
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 
-  const app = initializeApp(firebaseConfig);
-  console.log("FX PIPS TRADERS Firebase connected!");
+const firebaseConfig = {
+  apiKey: "AIzaSyCI4Nwo3avOiuHhQBEuggbqp-iG7IJ_aME",
+  authDomain: "fx-pips-traders.firebaseapp.com",
+  projectId: "fx-pips-traders",
+  storageBucket: "fx-pips-traders.firebasestorage.app",
+  messagingSenderId: "241716669316",
+  appId: "1:241716669316:web:b595675737c459f8bd8bd1"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const message = document.getElementById("authMessage");
+
+document.getElementById("registerBtn").onclick = async () => {
+  try {
+    const email = document.getElementById("regEmail").value;
+    const password = document.getElementById("regPassword").value;
+
+    await createUserWithEmailAndPassword(auth, email, password);
+    message.textContent = "Account created successfully!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById("loginBtn").onclick = async () => {
+  try {
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    await signInWithEmailAndPassword(auth, email, password);
+    message.textContent = "Welcome to FX PIPS TRADERS!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await signOut(auth);
+};
+
+onAuthStateChanged(auth, user => {
+  document.getElementById("logoutBtn").style.display =
+    user ? "inline-block" : "none";
+
+  if (user) {
+    message.textContent = "Logged in as " + user.email;
+  } else {
+    message.textContent = "You are not logged in.";
+  }
+});
 </script>
 
 </body>
