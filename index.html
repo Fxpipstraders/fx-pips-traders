@@ -224,8 +224,12 @@ document.getElementById("loginBtn").onclick = async () => {
     const email = document.getElementById("loginEmail").value;
     const password = document.getElementById("loginPassword").value;
 
-    await signInWithEmailAndPassword(auth, email, password);
-    message.textContent = "Welcome to FX PIPS TRADERS!";
+    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+
+message.textContent = "Welcome to FX PIPS TRADERS! Login successful.";
+
+document.getElementById("loginBtn").style.display = "none";
+document.getElementById("logoutBtn").style.display = "block";
   } catch (error) {
     message.textContent = error.message;
   }
