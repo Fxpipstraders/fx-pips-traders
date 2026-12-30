@@ -1,1 +1,513 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FX PIPS TRADERS</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#071321;
+ color:#fff;
+ line-height:1.6;
+}
+header{
+ background:#0c2033;
+ padding:18px 12px;
+ text-align:center;
+ border-bottom:2px solid #00d68f;
+}
+header h1{color:#00d68f;margin:0}
+header p{margin:4px;color:#cbd5e1}
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ background:#102b40;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+nav button{
+ background:transparent;
+ color:white;
+ border:0;
+ padding:14px 12px;
+ cursor:pointer;
+ font-weight:bold;
+}
+nav button:hover,nav button.active{
+ background:#00a875;
+ color:#061421;
+}
+main{max-width:1050px;margin:auto;padding:20px}
+section.page{display:none;min-height:65vh}
+section.page.active{display:block}
+.hero{
+ background:linear-gradient(130deg,#102b40,#07533f);
+ padding:35px 22px;
+ border-radius:12px;
+ text-align:center;
+}
+h2,h3{color:#00d68f}
+.card{
+ background:#10283b;
+ border:1px solid #24465b;
+ padding:20px;
+ border-radius:10px;
+ margin:15px 0;
+}
+.market-buttons{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:20px 0;
+}
+.market-buttons button,.btn{
+ background:#00bd83;
+ color:#061421;
+ padding:12px 18px;
+ border:0;
+ border-radius:6px;
+ cursor:pointer;
+ font-weight:bold;
+}
+.market-buttons button:hover,.btn:hover{background:#00e6a0}
+.market-content{display:none}
+.market-content.active{display:block}
+input{
+ display:block;
+ width:100%;
+ padding:13px;
+ margin:10px 0;
+ border-radius:6px;
+ border:1px solid #456176;
+ background:#071a2b;
+ color:white;
+}
+.message{color:#00e6a0;overflow-wrap:anywhere}
+.error{color:#ff8a8a}
+.small{font-size:13px;color:#b7c6d3}
+footer{
+ background:#0c2033;
+ text-align:center;
+ padding:22px;
+ margin-top:30px;
+ color:#b7c6d3;
+}
+a{color:#00d68f}
+@media(max-width:600px){
+ nav button{padding:12px 9px;font-size:12px}
+ main{padding:13px}
+ .hero{padding:25px 14px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>FX PIPS TRADERS</h1>
+<p>Learn • Trade • Grow</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">HOME</button>
+<button onclick="showPage('about',this)">ABOUT</button>
+<button onclick="showPage('markets',this)">MARKETS</button>
+<button onclick="showPage('education',this)">EDUCATION</button>
+<button onclick="showPage('membership',this)">👤 MEMBERSHIP</button>
+<button onclick="showPage('contact',this)">CONTACT</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+<div class="hero">
+<h2>Welcome to FX PIPS TRADERS</h2>
+<p>Your journey towards understanding financial markets starts here.</p>
+<button class="btn" onclick="showPage('membership')">
+JOIN OUR COMMUNITY
+</button>
+</div>
+
+<div class="card">
+<h3>What We Offer</h3>
+<p>Learn about Forex trading, Synthetic Indices and trading education.</p>
+<p>Our goal is to help traders understand the markets, risk management
+and responsible trading practices.</p>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+<h2>ABOUT FX PIPS TRADERS</h2>
+<div class="card">
+<p>FX PIPS TRADERS is an online trading education platform
+dedicated to helping beginners and developing traders understand
+financial markets.</p>
+
+<h3>Our Mission</h3>
+<p>To provide accessible trading education and promote informed
+decision-making and responsible risk management.</p>
+
+<h3>Our Vision</h3>
+<p>To build a community of knowledgeable and disciplined traders.</p>
+</div>
+</section>
+
+<!-- MARKETS -->
+<section id="markets" class="page">
+<h2>EXPLORE OUR MARKETS</h2>
+<p>Select a market below to read its content.</p>
+
+<div class="market-buttons">
+<button onclick="showMarket('forex')">FOREX TRADING</button>
+<button onclick="showMarket('synthetic')">SYNTHETIC INDICES</button>
+<button onclick="showMarket('educationMarket')">TRADING EDUCATION</button>
+</div>
+
+<div id="forex" class="market-content card">
+<h3>FOREX TRADING</h3>
+<p>Forex, also known as foreign exchange, involves buying one
+currency while selling another.</p>
+
+<h3>Currency Pairs</h3>
+<ul>
+<li>EUR/USD – Euro against US Dollar</li>
+<li>GBP/USD – British Pound against US Dollar</li>
+<li>USD/JPY – US Dollar against Japanese Yen</li>
+<li>USD/CHF – US Dollar against Swiss Franc</li>
+</ul>
+
+<h3>Important Forex Concepts</h3>
+<ul>
+<li><b>Spread:</b> Difference between buying and selling prices.</li>
+<li><b>Lot size:</b> The volume of a trade.</li>
+<li><b>Pip:</b> A standard unit of price movement.</li>
+<li><b>Leverage:</b> Allows exposure larger than the deposited margin.</li>
+<li><b>Stop loss:</b> An order designed to limit potential losses.</li>
+<li><b>Take profit:</b> An order designed to close a trade at a target.</li>
+</ul>
+
+<h3>Trading Sessions</h3>
+<p>Major Forex sessions include Sydney, Tokyo, London and New York.</p>
+
+<h3>Forex Risk Management</h3>
+<p>Always calculate your potential loss before entering a trade.
+Avoid risking money you cannot afford to lose. Leverage can magnify
+both profits and losses.</p>
+</div>
+
+<div id="synthetic" class="market-content card">
+<h3>SYNTHETIC INDICES</h3>
+<p>Synthetic Indices are simulated markets offered by certain
+trading providers. They are designed to provide price movements
+without depending on traditional financial market events.</p>
+
+<h3>Examples</h3>
+<ul>
+<li>Volatility Indices</li>
+<li>Crash Indices</li>
+<li>Boom Indices</li>
+<li>Step Indices</li>
+<li>Range Break Indices</li>
+</ul>
+
+<h3>What to Learn</h3>
+<ul>
+<li>Understanding volatility.</li>
+<li>Reading price charts.</li>
+<li>Identifying market trends.</li>
+<li>Support and resistance.</li>
+<li>Risk and position sizing.</li>
+</ul>
+<p>Remember that synthetic markets carry substantial risk.
+Past movements do not guarantee future results.</p>
+</div>
+
+<div id="educationMarket" class="market-content card">
+<h3>TRADING EDUCATION</h3>
+<p>Develop your trading knowledge step by step.</p>
+
+<h3>Beginner Topics</h3>
+<ol>
+<li>Introduction to financial markets.</li>
+<li>Understanding candlestick charts.</li>
+<li>Support and resistance.</li>
+<li>Trend identification.</li>
+<li>Technical analysis.</li>
+<li>Risk-to-reward ratio.</li>
+<li>Trading psychology.</li>
+<li>Trading journals.</li>
+</ol>
+
+<h3>Trading Discipline</h3>
+<p>A trading plan should define your entry conditions, stop loss,
+take profit, position size and maximum acceptable risk.</p>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="page">
+<h2>TRADING EDUCATION CENTRE</h2>
+
+<div class="card">
+<h3>Lesson 1: Understanding Candlesticks</h3>
+<p>Candlesticks show the opening price, closing price, highest
+price and lowest price within a selected period.</p>
+</div>
+
+<div class="card">
+<h3>Lesson 2: Support and Resistance</h3>
+<p>Support is an area where buying interest may emerge.
+Resistance is an area where selling interest may emerge.</p>
+</div>
+
+<div class="card">
+<h3>Lesson 3: Risk Management</h3>
+<p>Risk management helps traders control potential losses.
+Always calculate your position size before opening a trade.</p>
+</div>
+
+<div class="card">
+<h3>Lesson 4: Trading Psychology</h3>
+<p>Avoid revenge trading, emotional decisions and overtrading.
+Keep a trading journal to evaluate your decisions.</p>
+</div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section id="membership" class="page">
+<h2>MEMBERSHIP PORTAL</h2>
+
+<div id="authArea" class="card">
+<h3>Create Your Account</h3>
+<input id="regName" type="text" placeholder="Full name">
+<input id="regEmail" type="email" placeholder="Email address">
+<input id="regPassword" type="password" placeholder="Create password">
+<button class="btn" id="registerBtn">REGISTER</button>
+
+<hr>
+
+<h3>Already Have an Account?</h3>
+<input id="loginEmail" type="email" placeholder="Email address">
+<input id="loginPassword" type="password" placeholder="Password">
+<button class="btn" id="loginBtn">LOGIN</button>
+
+<p id="authMessage" class="message"></p>
+</div>
+
+<div id="memberArea" class="card" style="display:none">
+<h3>MEMBER DASHBOARD</h3>
+<p>Welcome, <span id="memberName"></span>!</p>
+<p>Email: <span id="memberEmail"></span></p>
+<p>Membership: <b>Free Member</b></p>
+
+<h3>Your Learning Centre</h3>
+<p>You can access the Forex, Synthetic Indices and Trading
+Education sections through the navigation menu.</p>
+
+<div id="adminArea" style="display:none">
+<hr>
+<h3>ADMINISTRATOR ACCOUNT</h3>
+<p>Administrator email recognised: fxpipst@gmail.com</p>
+<p class="small">Secure administrative permissions and member
+management must be configured using Firebase Admin custom claims
+and database security rules before enabling administrative actions.</p>
+</div>
+
+<button class="btn" id="logoutBtn">LOGOUT</button>
+<p id="memberMessage" class="message"></p>
+</div>
+
+<p class="small">Registration creates a user account. Paid membership
+and payment processing are not yet activated.</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+<h2>CONTACT US</h2>
+<div class="card">
+<p>Welcome to FX PIPS TRADERS.</p>
+<p>Email: <a href="mailto:fxpipst@gmail.com">fxpipst@gmail.com</a></p>
+<p>For enquiries about trading education and membership,
+contact our team by email.</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 FX PIPS TRADERS. All Rights Reserved.</p>
+<p>Trading involves risk. Educational content is not financial advice.</p>
+</footer>
+
+<script>
+function showPage(pageId,button){
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.remove("active");
+ });
+ const page=document.getElementById(pageId);
+ if(page) page.classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(btn=>{
+  btn.classList.remove("active");
+ });
+ if(button) button.classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function showMarket(marketId){
+ document.querySelectorAll(".market-content").forEach(item=>{
+  item.classList.remove("active");
+ });
+ const selected=document.getElementById(marketId);
+ if(selected) selected.classList.add("active");
+}
+</script>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged,
+ updateProfile
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ setDoc,
+ serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCI4Nwo3avOiuHhQBEuggbqp-iG7IJ_aME",
+  authDomain: "fx-pips-traders.firebaseapp.com",
+  projectId: "fx-pips-traders",
+  storageBucket: "fx-pips-traders.firebasestorage.app",
+  messagingSenderId: "241716669316",
+  appId: "1:241716669316:web:b595675737c459f8bd8bd1"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const adminEmail = "fxpipst@gmail.com";
+
+const authArea = document.getElementById("authArea");
+const memberArea = document.getElementById("memberArea");
+const authMessage = document.getElementById("authMessage");
+
+function showAuthMessage(message,isError=false){
+ authMessage.textContent=message;
+ authMessage.className=isError?"error":"message";
+}
+
+document.getElementById("registerBtn").onclick=async()=>{
+ const name=document.getElementById("regName").value.trim();
+ const email=document.getElementById("regEmail").value.trim();
+ const password=document.getElementById("regPassword").value;
+
+ if(!name || !email || !password){
+  showAuthMessage("Please fill in all registration fields.",true);
+  return;
+ }
+
+ if(password.length<6){
+  showAuthMessage("Password must have at least 6 characters.",true);
+  return;
+ }
+
+ try{
+  const result=await createUserWithEmailAndPassword(
+   auth,email,password
+  );
+
+  await updateProfile(result.user,{displayName:name});
+
+  try{
+   await setDoc(doc(db,"members",result.user.uid),{
+    name:name,
+    email:result.user.email,
+    membership:"free",
+    createdAt:serverTimestamp()
+   });
+  }catch(dbError){
+   console.error("Member profile could not be saved:",dbError);
+  }
+
+  showAuthMessage("Account created successfully!");
+ }catch(error){
+  showAuthMessage(error.message,true);
+ }
+};
+
+document.getElementById("loginBtn").onclick=async()=>{
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+
+ if(!email || !password){
+  showAuthMessage("Enter your email and password.",true);
+  return;
+ }
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  showAuthMessage("Login successful!");
+ }catch(error){
+  showAuthMessage(error.message,true);
+ }
+};
+
+document.getElementById("logoutBtn").onclick=async()=>{
+ try{
+  await signOut(auth);
+  document.getElementById("memberMessage").textContent=
+   "You have logged out successfully.";
+ }catch(error){
+  document.getElementById("memberMessage").textContent=error.message;
+ }
+};
+
+onAuthStateChanged(auth,user=>{
+ if(user){
+  authArea.style.display="none";
+  memberArea.style.display="block";
+
+  document.getElementById("memberName").textContent=
+   user.displayName || "Member";
+
+  document.getElementById("memberEmail").textContent=user.email || "";
+
+  const isAdmin=
+   user.email &&
+   user.email.toLowerCase()===adminEmail.toLowerCase();
+
+  document.getElementById("adminArea").style.display=
+   isAdmin?"block":"none";
+
+ }else{
+  authArea.style.display="block";
+  memberArea.style.display="none";
+ }
+});
+</script>
+
+</body>
+</html>
